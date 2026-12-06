@@ -1,3 +1,16 @@
+# Reflection 1:
+# They could.
+
+# Reflection 2:
+# South generated the most revenue at $610,185.68, and December
+# had the highest monthly revenue at $200,429.03.
+
+# Reflection 3:
+# n/a
+
+
+
+
 
 
 import pandas as pd
@@ -18,6 +31,9 @@ import seaborn as sns
 # Exercise 1
 # ==========================================
 
+# ==========================================
+# Exercise 1: Revenue by Region
+# ==========================================
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -60,6 +76,10 @@ print(
 
 # ==========================================
 # Exercise 2: Monthly Revenue Trend
+# ==========================================
+
+# ==========================================
+# Exercise 2: Monthly Revenue
 # ==========================================
 
 
@@ -118,6 +138,10 @@ print(
 # Exercise 3
 # ==========================================
 
+# ==========================================
+# Exercise 3: Order Size Distribution
+# ==========================================
+
 median_revenue = df["revenue"].median()
 mean_revenue = df["revenue"].mean()
 
@@ -169,6 +193,10 @@ else:
 # Exercise 4
 # ==========================================
 
+# ==========================================
+# Exercise 4: Custom Business Question
+# ==========================================
+
 category_revenue = (
     df.groupby("product_category")["revenue"]
     .sum()
@@ -213,6 +241,10 @@ print(
 
 # ==========================================
 # Exercise 5
+# ==========================================
+
+# ==========================================
+# Exercise 5: Seaborn Chart
 # ==========================================
 
 plt.figure(figsize=(9, 5))
