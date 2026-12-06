@@ -147,7 +147,7 @@ else:
         "The distribution is approximately symmetric. "
         "The mean and median are both useful measures."
     )
-#The distribution is left skewed so median is better for accuarcy because outlier numbers
+#The distribution is right skewed so median is better for accuarcy because outlier numbers
 #affect the mean more
 
 
@@ -169,8 +169,6 @@ category_revenue = category_revenue.sort_values(
 print("\nExercise 4: Revenue by Product Category")
 print(category_revenue)
 
-# A bar chart is appropriate because it allows easy comparison
-# of revenue across different product categories.
 
 plt.figure(figsize=(10, 5))
 
@@ -196,5 +194,5 @@ print(
     f"{top_category['product_category']} generated the most "
     f"revenue at ${top_category['revenue']:,.2f}."
 )
-# I think that the judging the total revenue each product type brings in would be
-#helpful for a manager to know
+# I think that knowing which total revenue each product type brings is highest is
+#helpful for a manager to know. The bar graph easily shows that it is electronics.
