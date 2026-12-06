@@ -98,3 +98,103 @@ print(
 )
 
 # The peak month is December and it is 25.88% over the average
+
+
+# ==========================================
+# Exercise 3
+# ==========================================
+
+median_revenue = df["revenue"].median()
+mean_revenue = df["revenue"].mean()
+
+print("\nExercise 3: Order Size Distribution")
+print(f"Median order size: ${median_revenue:,.2f}")
+print(f"Mean order size: ${mean_revenue:,.2f}")
+
+skewness = df["revenue"].skew()
+
+plt.figure(figsize=(9, 5))
+
+plt.hist(
+    df["revenue"],
+    bins=20,
+    color="cornflowerblue",
+    edgecolor="black"
+)
+
+plt.title("Distribution of Order Revenue")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+
+if skewness > 0.5:
+    print(
+        "The distribution is right-skewed. The median is more "
+        "representative because unusually large orders can pull "
+        "the mean upward."
+    )
+elif skewness < -0.5:
+    print(
+        "The distribution is left-skewed. The median is more "
+        "representative because unusually small orders can pull "
+        "the mean downward."
+    )
+else:
+    print(
+        "The distribution is approximately symmetric. "
+        "The mean and median are both useful measures."
+    )
+#The distribution is left skewed so median is better for accuarcy because outlier numbers
+#affect the mean more
+
+
+# ==========================================
+# Exercise 4
+# ==========================================
+
+category_revenue = (
+    df.groupby("product_category")["revenue"]
+    .sum()
+    .reset_index()
+)
+
+category_revenue = category_revenue.sort_values(
+    by="revenue",
+    ascending=False
+)
+
+print("\nExercise 4: Revenue by Product Category")
+print(category_revenue)
+
+# A bar chart is appropriate because it allows easy comparison
+# of revenue across different product categories.
+
+plt.figure(figsize=(10, 5))
+
+plt.bar(
+    category_revenue["product_category"],
+    category_revenue["revenue"],
+    color="darkorange"
+)
+
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Total Revenue ($)")
+
+plt.xticks(rotation=30, ha="right")
+
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
+
+top_category = category_revenue.iloc[0]
+
+print(
+    f"{top_category['product_category']} generated the most "
+    f"revenue at ${top_category['revenue']:,.2f}."
+)
+# I think that the judging the total revenue each product type brings in would be
+#helpful for a manager to know
