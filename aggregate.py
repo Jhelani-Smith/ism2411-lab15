@@ -1,4 +1,18 @@
 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+import seaborn as sns
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
+
+
+
 # ==========================================
 # ISM2411 Lab 15
 # Exercise 1
@@ -196,3 +210,68 @@ print(
 )
 # I think that knowing which total revenue each product type brings is highest is
 #helpful for a manager to know. The bar graph easily shows that it is electronics.
+
+# ==========================================
+# Exercise 5
+# ==========================================
+
+plt.figure(figsize=(9, 5))
+
+sns.barplot(
+    data=region_revenue,
+    x="region",
+    y="revenue",
+    color="steelblue",
+    errorbar=None
+)
+
+plt.title("Revenue by Region - Seaborn")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_region.png")
+plt.show()
+
+# Seaborn provides built-in styling, while Matplotlib requires more manual formatting.
+
+# ==========================================
+# Exercise 6
+# ==========================================
+
+regional_summary = (
+    df.groupby("region")
+    .agg(
+        total_revenue=("revenue", "sum"),
+        order_count=("order_id", "count")
+    )
+    .reset_index()
+)
+
+regional_summary["average_order_value"] = (
+    regional_summary["total_revenue"] / regional_summary["order_count"]
+)
+
+print("\nExercise 6: Regional Revenue and Order Summary")
+print(regional_summary)
+
+most_orders = regional_summary.loc[
+    regional_summary["order_count"].idxmax()
+]
+
+highest_average = regional_summary.loc[
+    regional_summary["average_order_value"].idxmax()
+]
+
+print(
+    f"Most orders: {most_orders['region']} "
+    f"({most_orders['order_count']} orders)"
+)
+
+print(
+    f"Highest average order value: {highest_average['region']} "
+    f"(${highest_average['average_order_value']:,.2f})"
+)
+
+# South has the most orders and North has the highest average order value
+
